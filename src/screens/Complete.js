@@ -8,7 +8,7 @@ const Complete = () => {
 
   useEffect(() => {
     resetAll();
-  }, []);
+  }, [resetAll]);
 
   return (
     <Fragment>

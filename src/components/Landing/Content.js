@@ -17,7 +17,7 @@ const Content = () => {
   // reset all on first render
   useEffect(() => {
     resetAll();
-  }, []);
+  }, [resetAll]);
 
   const navigate = useNavigate();
   const [error, setError] = useState("");
@@ -71,11 +71,12 @@ const Content = () => {
         setErrorBtnText("Enter ID");
         setError("Invalid link.");
         navigate("/");
+        return;
       }
 
       getUser({ variables: { id } });
     }
-  }, []);
+  }, [id, getUser, navigate]);
 
   return (
     <div className="md:shadow-card xs:px-8 mx-auto flex h-full max-w-2xl  flex-col rounded px-4 pt-3 sm:px-28 sm:pb-7 md:h-auto md:px-32 md:pb-12 md:pt-12 ">

@@ -36,7 +36,7 @@ const Stamp = () => {
     if (!sendLoading && sendData) {
       navigate('/complete');
     }
-  }, [sendLoading, sendData]);
+  }, [sendLoading, sendData, navigate]);
 
   const { loading, data } = useQuery(StampQueries.GET(), {
     onError: (e) => {

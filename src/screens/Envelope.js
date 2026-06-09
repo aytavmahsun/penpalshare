@@ -10,7 +10,7 @@ const Envelope = () => {
   // reset stamp on this page first load
   useEffect(() => {
     resetStamp();
-  }, []);
+  }, [resetStamp]);
 
   return (
     <div className="xs:px-8 mx-auto flex max-w-2xl flex-1 flex-col items-center rounded px-4 pt-3 sm:px-24 sm:pb-4 md:px-20 lg:max-w-3xl lg:px-28">

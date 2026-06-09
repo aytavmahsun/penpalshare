@@ -1,4 +1,4 @@
-import { useState, useEffect, useContext, createContext } from "react";
+import { useState, useEffect, useContext, createContext, useCallback } from "react";
 import { useMutation } from "@apollo/client";
 import { LetterQueries } from "../api/queries";
 import { toast } from "react-toastify";
@@ -130,31 +130,31 @@ export const LetterProvider = ({ children }) => {
   }, [stamp]);
 
   // reset functions
-  const resetReceiver = () => {
+  const resetReceiver = useCallback(() => {
     setReceiver({});
-  };
-  const resetColor = () => {
+  }, []);
+  const resetColor = useCallback(() => {
     setColor({ web: "#000000" });
-  };
-  const resetPaper = () => {
+  }, []);
+  const resetPaper = useCallback(() => {
     setPaper({});
-  };
-  const resetFont = () => {
+  }, []);
+  const resetFont = useCallback(() => {
     setFont({});
-  };
-  const resetText = () => {
+  }, []);
+  const resetText = useCallback(() => {
     setText("");
-  };
-  const resetEnvelope = () => {
+  }, []);
+  const resetEnvelope = useCallback(() => {
     setEnvelope({});
-  };
-  const resetStamp = () => {
+  }, []);
+  const resetStamp = useCallback(() => {
     setStamp({});
-  };
-  const resetSendData = () => {
+  }, []);
+  const resetSendData = useCallback(() => {
     setSendData(null);
-  };
-  const resetAll = () => {
+  }, []);
+  const resetAll = useCallback(() => {
     resetReceiver();
     resetColor();
     resetPaper();
@@ -163,9 +163,18 @@ export const LetterProvider = ({ children }) => {
     resetEnvelope();
     resetStamp();
     resetSendData();
-  };
+  }, [
+    resetReceiver,
+    resetColor,
+    resetPaper,
+    resetFont,
+    resetText,
+    resetEnvelope,
+    resetStamp,
+    resetSendData,
+  ]);
 
-  const [createLetter, { loading, error, data }] = useMutation(
+  const [createLetter, { loading, error }] = useMutation(
     LetterQueries.CREATE(),
     {
       onCompleted(data) {

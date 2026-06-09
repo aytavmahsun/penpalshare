@@ -8,15 +8,11 @@ const IdForm = ({ onSubmit, loading, haveError }) => {
   const [error, setError] = useState('');
   const [id, setId] = useState([...Array(idLength)].map(() => ''));
   const [touched, setTouched] = useState(false);
-  // id length input ref
-  const inputRefs = [
-    useRef(null),
-    useRef(null),
-    useRef(null),
-    useRef(null),
-    useRef(null),
-    useRef(null),
-  ];
+  const inputRefsRef = useRef(null);
+  if (!inputRefsRef.current) {
+    inputRefsRef.current = [...Array(idLength)].map(() => ({ current: null }));
+  }
+  const inputRefs = inputRefsRef.current;
   const buttonRef = useRef(null);
 
   useEffect(() => {
@@ -57,7 +53,7 @@ const IdForm = ({ onSubmit, loading, haveError }) => {
         inputRefs[emptyItemIndex].current.focus();
       } else buttonRef.current.focus();
     }
-  }, [id]);
+  }, [id, touched, inputRefs]);
 
   const handleBackspace = (charNumber) => (e) => {
     if (e.keyCode === 8) {

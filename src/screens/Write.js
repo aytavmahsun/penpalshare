@@ -19,7 +19,7 @@ const Write = () => {
   useEffect(() => {
     resetEnvelope();
     resetStamp();
-  }, []);
+  }, [resetEnvelope, resetStamp]);
 
   return (
     <div className="xs:px-6 relative mx-auto flex w-full max-w-3xl flex-1 flex-col items-center px-4 pt-2 pb-4 sm:px-10 md:px-16 md:pt-10">

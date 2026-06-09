@@ -26,7 +26,7 @@ const errorLink = onError(({ graphQLErrors, networkError }) => {
 });
 
 const httpLink = new HttpLink({
-  uri: process.env.REACT_APP_API_URL || "https://api.penpalapp.me/",
+  uri: process.env.REACT_APP_API_URL || "https://api.penpalapp.me/graphql",
 });
 
 const client = new ApolloClient({
